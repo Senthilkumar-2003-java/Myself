@@ -60,6 +60,7 @@ export default function usePortfolioMotion(appRef, progressRef) {
           const amount = Math.min(y / heroHeight, 1);
           // Move only the decorative glow so portrait and labels keep their gap.
           hero.style.setProperty('--hero-glow-shift', `${amount * 28}px`);
+          hero.style.setProperty('--portrait-scroll-scale', `${(1 + amount * 0.045).toFixed(4)}`);
         }
       };
       const schedule = () => {
@@ -134,6 +135,44 @@ export default function usePortfolioMotion(appRef, progressRef) {
       if (main) mutationObserver?.observe(main, { childList: true, subtree: true });
 
       if (desktopMotion) {
+        const portraitFrame = root.querySelector('.hero-portrait-frame');
+        if (portraitFrame) {
+          let tiltFrame = 0;
+          let bounds;
+          const enter = () => {
+            bounds = portraitFrame.getBoundingClientRect();
+            portraitFrame.classList.add('is-tilting');
+          };
+          const move = (event) => {
+            if (!bounds) bounds = portraitFrame.getBoundingClientRect();
+            const px = Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width));
+            const py = Math.min(1, Math.max(0, (event.clientY - bounds.top) / bounds.height));
+            const rotateY = (px - 0.5) * 9;
+            const rotateX = (0.5 - py) * 9;
+            window.cancelAnimationFrame(tiltFrame);
+            tiltFrame = window.requestAnimationFrame(() => {
+              portraitFrame.style.setProperty('--tilt-x', `${rotateX.toFixed(2)}deg`);
+              portraitFrame.style.setProperty('--tilt-y', `${rotateY.toFixed(2)}deg`);
+            });
+          };
+          const leave = () => {
+            window.cancelAnimationFrame(tiltFrame);
+            portraitFrame.classList.remove('is-tilting');
+            portraitFrame.style.removeProperty('--tilt-x');
+            portraitFrame.style.removeProperty('--tilt-y');
+            bounds = null;
+          };
+          portraitFrame.addEventListener('pointerenter', enter);
+          portraitFrame.addEventListener('pointermove', move);
+          portraitFrame.addEventListener('pointerleave', leave);
+          cleanups.push(() => {
+            leave();
+            portraitFrame.removeEventListener('pointerenter', enter);
+            portraitFrame.removeEventListener('pointermove', move);
+            portraitFrame.removeEventListener('pointerleave', leave);
+          });
+        }
+
         root.querySelectorAll('.hero-btn-group .btn-primary-pill, .nav-actions .btn-primary-pill, .cta-button-white').forEach(button => {
           let pointerFrame = 0;
           let bounds;
@@ -179,6 +218,7 @@ export default function usePortfolioMotion(appRef, progressRef) {
         targets.forEach(target => { delete target.dataset.reveal; });
         cleanups.forEach(cleanup => cleanup());
         hero?.style.removeProperty('--hero-glow-shift');
+        hero?.style.removeProperty('--portrait-scroll-scale');
         root.classList.remove('motion-ready');
         setSmoothScroller(null);
         lenis?.destroy();

@@ -141,34 +141,38 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* RIGHT COLUMN: PORTRAIT & FLOATING CARDS */}
+          {/* RIGHT COLUMN: STUDIO PORTRAIT & FLOATING CARDS */}
           <div className="hero-visual-col">
             <div className="hero-visual-wrapper">
-              
-              {/* Floating Cards (Desktop positioning matching reference) */}
-              <div className="hero-badges-grid">
-              {heroFloatingCards.map((card) => (
-                <div key={card.id} className={`floating-badge ${card.position}`}>
-                  <div 
-                    className="floating-badge-icon"
-                    style={{ background: card.iconBg, color: card.iconColor }}
-                  >
-                    {getBadgeIcon(card.iconType)}
-                  </div>
-                  <div className="floating-badge-text">
-                    <span className="floating-badge-title">{card.title}</span>
-                    <span className="floating-badge-subtitle">{card.subtitle}</span>
-                  </div>
+
+              {/* Main Studio Portrait Frame */}
+              <div className="hero-portrait-frame">
+                <div className="hero-portrait-media">
+                  <img
+                    src="/assets/My_Self.png"
+                    alt="Senthilkumar - Full Stack Developer, AI Engineer and Cloud Engineer"
+                    className="hero-portrait-img"
+                  />
                 </div>
-              ))}
               </div>
 
-              {/* Main Portrait with blue & violet watercolor splash */}
-              <img
-                src="/assets/hero_portrait.png"
-                alt="Senthilkumar - Full Stack Developer, AI Engineer and Cloud Engineer"
-                className="hero-portrait-img"
-              />
+              {/* Floating Cards (Positioned cleanly on outer frame edges) */}
+              <div className="hero-badges-grid">
+                {heroFloatingCards.map((card) => (
+                  <div key={card.id} className={`floating-badge ${card.position}`}>
+                    <div
+                      className="floating-badge-icon"
+                      style={{ background: card.iconBg, color: card.iconColor }}
+                    >
+                      {getBadgeIcon(card.iconType)}
+                    </div>
+                    <div className="floating-badge-text">
+                      <span className="floating-badge-title">{card.title}</span>
+                      <span className="floating-badge-subtitle">{card.subtitle}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
 
               {/* Professional tagline */}
               <div className="hero-signature-wrap">

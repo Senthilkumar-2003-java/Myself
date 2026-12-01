@@ -18,7 +18,7 @@ export const personalInfo = {
 
 export const stats = [
   { value: "1+", label: "Years Experience", iconType: "code", color: "#6C4CCF" },
-  { value: "11+", label: "Projects Completed", iconType: "users", color: "#6C4CCF" },
+  { value: "12+", label: "Projects Completed", iconType: "users", color: "#6C4CCF" },
   { value: "2", label: "Degrees Completed", iconType: "graduation", color: "#6C4CCF" },
   { value: "100%", label: "Passion for Development", iconType: "heart", color: "#6C4CCF" }
 ];
@@ -122,14 +122,15 @@ export const skillCategories = [
   "AI & Tools"
 ];
 
-// Precisely 2 lines: Row 1 (11 skills) and Row 2 (11 skills)
+// Precisely 2 lines: Row 1 (12 skills) and Row 2 (12 skills)
 export const skillsData = [
-  // Line 1 (11 skills)
+  // Line 1 (12 skills)
   { name: "React.js", category: "Frontend", color: "#61DAFB", iconName: "react", image: "/assets/skills/l-React.webp" },
   { name: "Tailwind CSS", category: "Frontend", color: "#06B6D4", iconName: "tailwind", image: "/assets/skills/I-Tailwind Css.webp" },
   { name: "HTML5", category: "Frontend", color: "#E34F26", iconName: "html5", image: "/assets/skills/I-HTML5.webp" },
   { name: "CSS3", category: "Frontend", color: "#1572B6", iconName: "css3", image: "/assets/skills/I-CSS3.webp" },
   { name: "JavaScript", category: "Frontend", color: "#F7DF1E", iconName: "javascript", image: "/assets/skills/I-JavaScript.webp" },
+  { name: "TypeScript", category: "Frontend", color: "#3178C6", iconName: "typescript", image: "/assets/skills/I-TypeScript.webp" },
   { name: "Python", category: "Backend", color: "#3776AB", iconName: "python", image: "/assets/skills/I-Python.webp" },
   { name: "Java", category: "Backend", color: "#007396", iconName: "java", image: "/assets/skills/I-Java.webp" },
   { name: "Node.js", category: "Backend", color: "#339933", iconName: "nodejs", image: "/assets/skills/I-Node.js.webp" },
@@ -137,12 +138,13 @@ export const skillsData = [
   { name: "Spring Boot", category: "Backend", color: "#6DB33F", iconName: "springboot", image: "/assets/skills/I-Spring Boot.webp" },
   { name: "Laravel", category: "Backend", color: "#FF2D20", iconName: "laravel", image: "/assets/skills/I-Laravel.webp" },
 
-  // Line 2 (11 skills)
+  // Line 2 (12 skills)
   { name: "Flutter", category: "Mobile", color: "#02569B", iconName: "flutter", image: "/assets/skills/I-Flutter.webp" },
   { name: "MySQL", category: "Database", color: "#4479A1", iconName: "mysql", image: "/assets/skills/I-MySQL.webp" },
   { name: "PostgreSQL", category: "Database", color: "#4169E1", iconName: "postgresql", image: "/assets/skills/I-Postgrsq.webp" },
   { name: "MongoDB", category: "Database", color: "#47A248", iconName: "mongodb", image: "/assets/skills/I-mangodb.webp" },
   { name: "Open APIs", category: "AI & Tools", color: "#10A37F", iconName: "openai", image: "/assets/skills/I-chatgpt.webp" },
+  { name: "Claude", category: "AI & Tools", color: "#D97757", iconName: "claude", image: "/assets/skills/I-claud.webp" },
   { name: "RAG", category: "AI & Tools", color: "#4338CA", iconName: "rag", image: "/assets/skills/I-rag.webp" },
   { name: "Ollama", category: "AI & Tools", color: "#1F2937", iconName: "ollama", image: "/assets/skills/l-olama.webp" },
   { name: "Razorpay", category: "AI & Tools", color: "#02042B", iconName: "razorpay", image: "/assets/skills/l-razroay.webp" },
@@ -268,6 +270,18 @@ export const projectsData = [
     description: "Philanthropic trust and NGO management solution with donor contribution tracking, 80G tax receipt generation, welfare beneficiary records, and community outreach coordination.",
     techStack: ["React.js", "Flutter", "Laravel", "MySQL"],
     demoUrl: "https://sevagantrust.org",
+    githubUrl: "https://github.com"
+  },
+  {
+    id: "whatsapp-automation",
+    title: "WhatsApp Automation",
+    subtitle: "WhatsApp Automation Application",
+    category: "Web Applications",
+    tags: ["Web App"],
+    image: "/assets/project_whatsapp_automation.webp",
+    description: "A full-stack WhatsApp Business automation web application featuring visual workflow builders, scheduled bulk broadcasts, webhook triggers, and AI-powered customer auto-replies with live delivery analytics.",
+    techStack: ["React.js", "TypeScript", "Node.js", "WhatsApp Cloud API", "Webhooks"],
+    demoUrl: "https://whatsapp-automation.example.com",
     githubUrl: "https://github.com"
   },
   {

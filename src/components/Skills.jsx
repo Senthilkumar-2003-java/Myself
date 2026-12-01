@@ -47,7 +47,7 @@ export default function Skills() {
           </div>
         </div>
 
-        {/* Exactly 2 lines (11 columns per line) on desktop matching master reference */}
+        {/* Exactly 2 lines (12 columns per line) on desktop matching master reference */}
         <div className={`skills-grid ${activeCategory === 'All' ? 'skills-grid-twoline' : ''}`}>
           {filteredSkills.map((skill) => (
             <div key={skill.name} className="skill-card">
