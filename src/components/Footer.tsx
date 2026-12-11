@@ -32,7 +32,7 @@ export default function Footer() {
           scrollToSection(href.slice(1));
         }
       }}
-      onBackToTop={() => scrollToSection('hero')}
+      onBackToTop={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
     />
   );
 }
