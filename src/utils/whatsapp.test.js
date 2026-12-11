@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { buildWhatsAppUrl } from './whatsapp.js';
+import { buildWhatsAppUrl } from './whatsapp.ts';
 
 const valid = { name: 'Visitor', email: 'visitor@example.com', subject: 'Website', message: 'I would like to discuss a project.' };
 const phone = '+91 63852 57541';

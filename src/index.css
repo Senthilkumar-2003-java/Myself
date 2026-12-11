@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 /* ==========================================================================
    SENTHILKUMAR PORTFOLIO - MASTER STYLESHEET
    Premium Purple (#6C4CCF) + Soft Lavender (#F4F0FB) + White (#FFFFFF)
@@ -46,41 +48,43 @@
   --transition-normal: 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-html {
-  scrollbar-gutter: stable;
-  scroll-behavior: smooth;
-  font-family: var(--font-main);
-  background-color: var(--bg-main);
-  color: var(--text-primary);
-  -webkit-font-smoothing: antialiased;
-}
+  html {
+    scrollbar-gutter: stable;
+    scroll-behavior: smooth;
+    font-family: var(--font-main);
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
 
-body {
-  overflow-x: hidden;
-  line-height: 1.6;
-}
+  body {
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 
-button {
-  font-family: inherit;
-  cursor: pointer;
-  border: none;
-  background: none;
-}
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+  }
 
-img {
-  max-width: 100%;
-  display: block;
+  img {
+    max-width: 100%;
+    display: block;
+  }
 }
 
 /* Expansive screen container */
@@ -1957,6 +1961,15 @@ img {
   .experience-modal-company h3 { font-size: 1.15rem; }
 }
 
+.skills-section,
+.projects-section,
+.contact-section {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animated-dialog[open],
   .animated-dialog[open].animated-dialog-closing,
@@ -2085,6 +2098,15 @@ section[id] {
 @keyframes menuReveal {
   from { opacity: 0; transform: translateY(-8px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+.skills-section,
+.projects-section,
+.contact-section {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 @media (prefers-reduced-motion: reduce) {

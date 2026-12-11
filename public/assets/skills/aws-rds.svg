@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#EFF6FF"/>
+  <path d="M16 20c0-4.4 7.2-8 16-8s16 3.6 16 8v24c0 4.4-7.2 8-16 8s-16-3.6-16-8V20Z" fill="#2563EB"/>
+  <ellipse cx="32" cy="20" rx="16" ry="8" fill="#60A5FA"/>
+  <path d="M16 30c0 4.4 7.2 8 16 8s16-3.6 16-8" stroke="#DBEAFE" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M16 39c0 4.4 7.2 8 16 8s16-3.6 16-8" stroke="#DBEAFE" stroke-width="2.6" stroke-linecap="round"/>
+  <rect x="20" y="25" width="24" height="12" rx="4" fill="#0F172A" fill-opacity="0.72"/>
+  <text x="32" y="34.2" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="#FFFFFF" letter-spacing="0.4">RDS</text>
+</svg>
